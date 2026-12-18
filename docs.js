@@ -125,8 +125,8 @@ export function idCardsPDF(A,list){const p=new PDF(false),cw=85.6,ch=54,gx=8,gy=
     p.text(x+cw/2+5,y+10.6,'STUDENT IDENTITY CARD',{size:6.5,bold:true,align:'center',color:'#e2bd7c'});
     const px=x+3.5,py=y+17,pw=21,ph=28;p.rect(px-.5,py-.5,pw+1,ph+1,{stroke:'#bf9048',w:.5});
     if(s.photo)p.image(s.photo,px,py,pw,ph);else{p.rect(px,py,pw,ph,{fill:'#eef2f7'});p.text(px+pw/2,py+ph/2+1,'PHOTO',{size:7,align:'center',color:'#8090a8'})}
-    const fx=px+pw+4,fw=cw-(fx-x)-3,half=fw/2;let fy=py+2.5;const fld=(k,v,xx,w,b)=>{p.text(xx,fy,k,{size:5.8,color:'#5a6a82'});p.text(xx,fy+3.3,v||'-',{size:b?8.5:7.8,bold:!!b,max:w,color:'#0a1f3a'})};
-    fld('Name',s.name,fx,fw,1);fy+=6.6;fld("Father's name",s.father,fx,fw);fy+=6.6;fld('Roll no.',s.roll,fx,half-2);fld('Class',s.cls,fx+half,half);fy+=6.6;fld('B-Form / CNIC',s.cnic,fx,half+6);
+    const fx=px+pw+4,fw=cw-(fx-x)-3,half=fw/2;let fy=py+1.6;const P=s.phones||[];const fld=(k,v,xx,w,b)=>{p.text(xx,fy,k,{size:5.8,color:'#5a6a82'});p.text(xx,fy+3.3,v||'-',{size:b?8.5:7.8,bold:!!b,max:w,color:'#0a1f3a'})};
+    fld('Name',s.name,fx,fw,1);fy+=5.8;fld("Father's name",s.father,fx,fw);fy+=5.8;fld('Roll no.',s.roll,fx,half-2);fld('Class',s.cls,fx+half,half);fy+=5.8;fld('B-Form / CNIC',s.cnic,fx,half-1);if(P[0])fld(P[0][0],P[0][1],fx+half,half);fy+=5.8;if(P[1])fld(P[1][0],P[1][1],fx,half-1);
     p.rect(x,y+ch-5.5,cw,5.5,{fill:'#037087'});const foot=[A.phone,A.address].filter(Boolean).join('  |  ')||A.tagline||'';
     p.text(x+cw/2,y+ch-1.8,foot,{size:6,align:'center',color:'#ffffff',max:cw-4});
     p.line(x+cw-22,y+ch-9.2,x+cw-3,y+ch-9.2,{color:'#5a6a82',w:.2});p.text(x+cw-12.5,y+ch-6.4,'Principal',{size:5.5,align:'center',color:'#5a6a82'})});
