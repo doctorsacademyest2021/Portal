@@ -146,3 +146,44 @@ export function reportCardPDF(A,R){const p=new PDF(false),m=12,W=p.W-2*m;let y=p
   p.line(m,y,m+60,y,{color:'#333333'});p.text(m,y+4.5,"Parent's signature",{size:9,color:'#333333'});p.line(p.W-m-60,y,p.W-m,y,{color:'#333333'});p.text(p.W-m-60,y+4.5,"Principal's signature",{size:9,color:'#333333'});
   p.text(p.W/2,p.H-8,'Grades: A1 80%+  |  A 70%+  |  B 60%+  |  C 50%+  |  D 40%+  |  E 33%+  |  F below 33% (fail)',{size:7.5,align:'center',color:'#666666'});
   return p.output()}
+
+/* ---------- fee challan: bank, student and office copies on one landscape page ---------- */
+export function challanPDF(A,C){const p=new PDF(true),gap=7,mx=7,cw=(p.W-2*mx-2*gap)/3,top=7,H=p.H-2*top;
+  const navy='#092749',gold='#bf9048',mute='#5a6a82',ink='#0a1f3a';
+  ['BANK COPY','STUDENT COPY','OFFICE COPY'].forEach((label,i)=>{const x=mx+i*(cw+gap),R=x+cw;let y=top;
+    if(i){const sx=x-gap/2;for(let d=top;d<top+H;d+=4)p.line(sx,d,sx,d+2,{color:'#9aa8bd',w:.25})}
+    p.rect(x,y,cw,H,{stroke:'#9aa8bd',w:.3});
+    p.rect(x,y,cw,17,{fill:navy});
+    if(A.logo){const h=13,w=h*A.logo.w/A.logo.h;p.rect(x+2,y+2,w+1.2,h,{fill:'#ffffff'});p.image(A.logo,x+2.6,y+2,w,h)}
+    p.text(x+cw/2+6,y+7.5,A.name.toUpperCase(),{size:11,bold:true,align:'center',color:'#ffffff',max:cw-26});
+    p.text(x+cw/2+6,y+13,'FEE CHALLAN',{size:8,bold:true,align:'center',color:'#e2bd7c'});
+    y+=17;p.rect(x,y,cw,6,{fill:gold});p.text(x+3,y+4.2,label,{size:8,bold:true,color:'#1d1406'});p.text(R-3,y+4.2,'No. '+C.no,{size:8,bold:true,align:'right',color:'#1d1406'});
+    y+=10;const contact=[A.address,A.phone].filter(Boolean).join('  |  ');if(contact){p.text(x+cw/2,y,contact,{size:6.5,align:'center',color:mute,max:cw-6});y+=4}
+    // where to pay
+    const B=C.bank||{};const bl=B.name?[['Bank',B.name+(B.branch?', '+B.branch:'')],['Account title',B.title],['Account no.',B.acc]].filter(r=>r[1]):[['Pay at','Academy office (cash)']];
+    const bh=4+bl.length*4.4;p.rect(x+3,y,cw-6,bh,{fill:'#f4f7fb',stroke:'#c9d3e0',w:.25});
+    bl.forEach(([k,v],j)=>{p.text(x+5,y+4.2+j*4.4,k+':',{size:7,bold:true,color:ink});p.text(x+26,y+4.2+j*4.4,v,{size:7,color:ink,max:cw-31})});y+=bh+5;
+    // student
+    const f=(k,v,xx,w)=>{p.text(xx,y,k,{size:6.3,color:mute});p.text(xx,y+3.8,v||'-',{size:8.4,bold:true,color:ink,max:w})};const hw=(cw-8)/2;
+    f('Student name',C.name,x+4,cw-8);y+=9;f("Father's name",C.father,x+4,cw-8);y+=9;f('Class',C.cls,x+4,hw);f('Roll no.',C.roll,x+4+hw,hw);y+=9;
+    f('Fee month',C.month,x+4,hw);f('Issued on',C.issued,x+4+hw,hw);y+=9;
+    p.rect(x+3,y-2.6,cw-6,8,{fill:'#fdf6e9',stroke:gold,w:.3});p.text(x+5,y+2.6,'Due date',{size:7.5,bold:true,color:ink});p.text(R-5,y+2.6,C.due,{size:9,bold:true,align:'right',color:'#c0262d'});y+=10;
+    // amounts
+    const rows=[['Monthly fee ('+C.month+')',C.fee]];if(C.paidNow)rows.push([(C.paid?'Paid for ':'Paid so far for ')+C.month,'- '+C.paidNow]);if(C.arrears)rows.push(['Previous balance (arrears)',C.arrears]);
+    rows.forEach(([k,v])=>{p.line(x+3,y+1.6,R-3,y+1.6,{color:'#dde3ec',w:.2});p.text(x+5,y,k,{size:7.8,color:ink,max:cw-34});p.text(R-5,y,String(v).startsWith('- ')?'- Rs '+String(v).slice(2):'Rs '+v,{size:8,align:'right',color:ink});y+=5.6});
+    p.rect(x+3,y-3.8,cw-6,7.4,{fill:navy});p.text(x+5,y+1,'Total payable by due date',{size:8,bold:true,color:'#ffffff'});p.text(R-5,y+1,'Rs '+C.total,{size:9.5,bold:true,align:'right',color:'#ffffff'});y+=7.4;
+    if(C.lateFee){p.text(x+5,y+.6,'After due date (late fee Rs '+C.lateFee+')',{size:7.2,color:'#c0262d',max:cw-34});p.text(R-5,y+.6,'Rs '+C.after,{size:7.6,bold:true,align:'right',color:'#c0262d'});y+=5.4}
+    y+=2.5;
+    // previous months box
+    if(C.hist?.length){p.text(x+4,y,'Previous months',{size:7,bold:true,color:mute});y+=1.6;const hc=[cw*.3,cw*.2,cw*.2,cw*.3-6].map(Number),hy=y;let hx=x+3;
+      ['Month','Fee','Paid','Status'].forEach((t,k)=>{p.rect(hx,y,hc[k],4.6,{fill:'#e6eef5',stroke:'#c9d3e0',w:.2});p.text(hx+hc[k]/2,y+3.3,t,{size:6.3,bold:true,align:'center',color:ink});hx+=hc[k]});y+=4.6;
+      C.hist.forEach(r=>{hx=x+3;r.forEach((t,k)=>{p.rect(hx,y,hc[k],4.4,{stroke:'#c9d3e0',w:.2});p.text(hx+hc[k]/2,y+3.1,String(t),{size:6.3,align:'center',color:k===3?(t==='Paid'?'#15803d':t==='Unpaid'?'#c0262d':'#8a5a00'):ink,bold:k===3,max:hc[k]-1});hx+=hc[k]});y+=4.4})}
+    p.text(x+4,top+H-17,i===1?'Keep this copy as proof of payment.':i===0?'Please deposit before the due date.':'For academy record.',{size:6.5,color:mute,max:cw-8});
+    // signatures
+    const sy=top+H-9;p.line(x+5,sy,x+cw/2-4,sy,{color:'#333333',w:.25});p.line(x+cw/2+4,sy,R-5,sy,{color:'#333333',w:.25});
+    p.text(x+5,sy+3.6,'Depositor',{size:6.5,color:mute});p.text(x+cw/2+4,sy+3.6,i===0?'Bank officer / stamp':'Office / cashier',{size:6.5,color:mute});
+    // PAID stamp
+    if(C.paid){const sw=50,sh=18,sx=x+cw/2-sw/2,sy2=top+H-50;p.rect(sx,sy2,sw,sh,{stroke:'#15803d',w:1.1});p.rect(sx+1.2,sy2+1.2,sw-2.4,sh-2.4,{stroke:'#15803d',w:.35});
+      p.text(sx+sw/2,sy2+9.4,'PAID',{size:20,bold:true,align:'center',color:'#15803d'});p.text(sx+sw/2,sy2+14,C.paidInfo||'',{size:6,align:'center',color:'#15803d',max:sw-3});if(C.note)p.text(sx+sw/2,sy2+sh+4,C.note,{size:6.5,align:'center',color:'#c0262d',max:cw-8})}
+  });
+  return p.output()}
