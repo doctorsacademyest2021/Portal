@@ -183,7 +183,9 @@ table.tt td,table.tt th{padding:6px}table.tt input,table.tt select{margin:0;min-
 :root{--blue:#0b5cc0;--blue2:#1673e0}
 :root[data-theme=dark]{--blue:#2f86f0;--blue2:#5aa2f7}
 .panel{position:relative}
-.themefab{position:absolute;top:14px;right:14px;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 4px 14px rgba(9,39,73,.1)}
+.momfab{letter-spacing:.06em;text-transform:uppercase;font-size:12px;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--gold)!important;box-shadow:0 4px 14px rgba(9,39,73,.12);animation:glow 2.4s ease-in-out infinite}
+.pubnts{display:grid;gap:10px}.pubnt{border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px 14px;background:var(--card);animation:up .45s both}
+.themefab,.momfab{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 4px 14px rgba(9,39,73,.1)}
 /* role buttons: white with dark text, the chosen one turns blue */
 .roles{background:transparent;padding:0;gap:8px}
 .roles button{background:#fff;color:#0a1f3a;border:1.5px solid #cfd8e4;box-shadow:0 2px 6px rgba(9,39,73,.06)}
@@ -233,6 +235,8 @@ main .grid>*:nth-child(2){animation-delay:.06s}main .grid>*:nth-child(3){animati
 .roles button{transition:all .25s cubic-bezier(.2,.8,.2,1)}
 .modal>div{animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn.momfab{border:1px solid var(--gold)!important}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 22px}
 </style>
 <noscript><p style="padding:20px">Please turn on JavaScript to use the portal.</p></noscript>
 <script type="module" src="app.js"></script>
