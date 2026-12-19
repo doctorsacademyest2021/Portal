@@ -8,6 +8,10 @@
 <meta name="theme-color" content="#092749">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Doctor's Academy">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -171,8 +175,64 @@ svg text{font-family:inherit}
 .ugo{font-size:24px;color:var(--mute);flex:none}
 .wa{text-decoration:none;display:inline-flex;align-items:center}
 table.tt td,table.tt th{padding:6px}table.tt input,table.tt select{margin:0;min-width:96px}.tst{font-size:13px;min-width:150px}
+.isteps{display:block;padding-left:22px;line-height:1.6}.isteps li{margin:6px 0}.kbd{display:inline-block;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:#f3f6fb;font-weight:700}
 .arow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.arow:has(.asec){grid-template-columns:1fr 1fr .8fr auto}.arow label{margin-top:0}
 @media(max-width:560px){.arow,.arow:has(.asec){grid-template-columns:1fr 1fr}.arow .btn{grid-column:1/-1}}
+
+/* ===== v20: contrast, light/dark, role buttons, public moments, motion ===== */
+:root{--blue:#0b5cc0;--blue2:#1673e0}
+:root[data-theme=dark]{--blue:#2f86f0;--blue2:#5aa2f7}
+.panel{position:relative}
+.themefab{position:absolute;top:14px;right:14px;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 4px 14px rgba(9,39,73,.1)}
+/* role buttons: white with dark text, the chosen one turns blue */
+.roles{background:transparent;padding:0;gap:8px}
+.roles button{background:#fff;color:#0a1f3a;border:1.5px solid #cfd8e4;box-shadow:0 2px 6px rgba(9,39,73,.06)}
+.roles button:hover{border-color:var(--blue);transform:translateY(-1px)}
+.roles button.on,:root[data-theme=dark] .roles button.on{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(11,92,192,.35)}
+:root[data-theme=dark] .roles button:not(.on){background:#13233b;color:#e9eef6;border-color:#2a3d5c}
+/* light mode: white menu, blue for the open page */
+:root[data-theme=light] .side{background:#fff;color:var(--ink);box-shadow:8px 0 30px rgba(6,26,51,.18)}
+:root[data-theme=light] .side .nav button{color:#23344d}
+:root[data-theme=light] .side .nav button:hover:not(.on){background:#eef4fb;color:var(--blue)}
+:root[data-theme=light] .side .nav button.on{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 6px 14px rgba(11,92,192,.28)}
+:root[data-theme=light] .side .who{background:#f4f7fb;border-color:var(--line)}
+:root[data-theme=light] .side .who small{color:var(--mute)}
+:root[data-theme=light] .side .who .btn{background:#e8eef7!important;color:var(--navy)!important}
+:root[data-theme=light] .side .brand,:root[data-theme=light] .side .brand *{color:var(--ink)}
+.whob{margin-top:10px;width:100%;background:rgba(255,255,255,.12)}
+/* lighter, higher-contrast surfaces */
+:root[data-theme=light]{--bg:#f6f8fb}
+:root[data-theme=light] .card{box-shadow:0 1px 2px rgba(9,39,73,.04),0 8px 24px rgba(9,39,73,.06)}
+:root[data-theme=light] .banner{background:linear-gradient(120deg,#0a2f57,#0b5cc0 60%,#0a8ea6)}
+/* Moments button and public viewer */
+.mbtn{margin-top:10px;font:700 12px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(226,189,124,.7);border-radius:8px;padding:7px 12px;cursor:pointer;animation:glow 2.4s ease-in-out infinite}
+.mbtn:hover{background:rgba(226,189,124,.25)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(226,189,124,.0)}50%{box-shadow:0 0 0 6px rgba(226,189,124,.18)}}
+.modal>div.wide{max-width:min(860px,96vw);width:100%}
+.mx{position:sticky;top:0;float:right;margin:-4px -4px 0 8px;width:38px;height:38px;border-radius:50%;border:0;background:var(--sky,#eef4fb);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer;z-index:2}
+.pubhead .ur{text-align:start;direction:rtl;display:inline-block}
+.pubgrid .ev{animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+.pubph{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.pubph img{width:100%;border-radius:12px;display:block;animation:pop .5s both}
+.tdet{margin-top:14px;border:1px dashed var(--line);border-radius:12px;padding:10px 12px}.tdet summary{cursor:pointer;font-weight:700}
+/* motion */
+@keyframes slideIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(-18px,12px) rotate(30deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes sheen{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(320%) skewX(-20deg)}}
+main .card,main .stat,main .ev,main .banner{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+main .grid>*:nth-child(2){animation-delay:.06s}main .grid>*:nth-child(3){animation-delay:.12s}main .grid>*:nth-child(4){animation-delay:.18s}main .grid>*:nth-child(5){animation-delay:.24s}main .grid>*:nth-child(6){animation-delay:.3s}
+.evgrid>.ev:nth-child(2){animation-delay:.06s}.evgrid>.ev:nth-child(3){animation-delay:.12s}.evgrid>.ev:nth-child(4){animation-delay:.18s}.evgrid>.ev:nth-child(n+5){animation-delay:.24s}
+.shell.open .side .nav button{animation:slideIn .35s cubic-bezier(.2,.8,.2,1) both}
+.shell.open .side .nav button:nth-child(2){animation-delay:.03s}.shell.open .side .nav button:nth-child(3){animation-delay:.06s}.shell.open .side .nav button:nth-child(4){animation-delay:.09s}.shell.open .side .nav button:nth-child(5){animation-delay:.12s}.shell.open .side .nav button:nth-child(6){animation-delay:.15s}.shell.open .side .nav button:nth-child(n+7){animation-delay:.18s}
+.btn{transition:transform .18s,box-shadow .18s,background .2s,filter .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(9,39,73,.16)}.btn:active{transform:translateY(0) scale(.97)}
+.bell i,.bell .dot,.bell b{animation:pop .4s both}.bell:has(i){animation:wiggle 1.2s .6s 2}
+.banner::before{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:sheen 4.5s 1s ease-in-out infinite;z-index:-1}
+.banner::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:160px;background:conic-gradient(from 30deg,rgba(226,189,124,.25),rgba(10,142,166,.2),rgba(226,189,124,.25));clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);animation:drift 12s ease-in-out infinite;z-index:-1}
+.tbar{overflow:hidden}.tbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:shine 5s linear infinite}
+.crestcard .tile{animation:pop .8s cubic-bezier(.2,.8,.2,1) both,float 7s 1s ease-in-out infinite}
+.roles button{transition:all .25s cubic-bezier(.2,.8,.2,1)}
+.modal>div{animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <noscript><p style="padding:20px">Please turn on JavaScript to use the portal.</p></noscript>
 <script type="module" src="app.js"></script>
